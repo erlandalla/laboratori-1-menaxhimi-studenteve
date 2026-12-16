@@ -1,206 +1,387 @@
-// Seminar-Laboratori 1 - Commit 09
 
-const formulari = document.getElementById("studentForm");
-const fushaEmrit = document.getElementById("emri");
-const lista = document.getElementById("lista");
-const kerko = document.getElementById("kerko");
+// Seminar-Laboratori 3 - Commit 04
+// Inxhinieri Programesh
+// Integrimi i arkitekturës OOP
+
+import { MenaxhuesiStudenteve }
+  from "./menaxhuesiStudenteve.js";
+
+import { RuajtjaLokale }
+  from "./ruajtjaLokale.js";
+
+
+// ==========================================
+// 1. ELEMENTET E NDËRFAQES
+// ==========================================
+
+const formulari =
+  document.getElementById("studentForm");
+
+const fushaEmrit =
+  document.getElementById("emri");
+
+const lista =
+  document.getElementById("lista");
+
+const kerko =
+  document.getElementById("kerko");
+
 const numriStudenteve =
   document.getElementById("numriStudenteve");
-const mesazhi = document.getElementById("mesazhi");
-const gabimi = document.getElementById("gabimi");
 
-// Marrim studentët nga localStorage
-let studentet = JSON.parse(
-  localStorage.getItem("studentet") || "[]"
-);
+const mesazhi =
+  document.getElementById("mesazhi");
 
-// Heqim hapësirat e panevojshme
-function normalizoEmrin(emri) {
-  return emri.trim().replace(/\s+/g, " ");
-}
+const gabimi =
+  document.getElementById("gabimi");
 
-// Ruajtja e të dhënave
-function ruajStudentet() {
-  localStorage.setItem(
-    "studentet",
-    JSON.stringify(studentet)
+
+// ==========================================
+// 2. KONFIGURIMI I RUAJTJES
+// ==========================================
+
+const CELESI_VJETER = "studentet";
+
+const CELESI_RI = "studentet_v3";
+
+let sistemi;
+
+
+// ==========================================
+// 3. MIGRIMI I TË DHËNAVE
+// ==========================================
+
+function migroTeDhenat() {
+
+  const ruajtjaERe =
+    new RuajtjaLokale(CELESI_RI);
+
+  // Kontrollojmë nëse migrimi është kryer.
+
+  if (localStorage.getItem(CELESI_RI) !== null) {
+
+    return ruajtjaERe;
+
+  }
+
+  // Lexojmë të dhënat e Laboratorit 1.
+
+  const ruajtjaEVjeter =
+    new RuajtjaLokale(CELESI_VJETER);
+
+  const studentet =
+    ruajtjaEVjeter.lexoStudentet();
+
+  // Ruajmë të dhënat në formatin e ri.
+
+  ruajtjaERe.ruajStudentet(studentet);
+
+  console.log(
+    "Migrimi përfundoi. Studentë:",
+    studentet.length
   );
+
+  // Të dhënat e vjetra nuk fshihen.
+
+  return ruajtjaERe;
+
 }
 
-// Shfaqja e gabimeve
-function shfaqGabim(tekst) {
+
+// ==========================================
+// 4. SHFAQJA E GABIMEVE
+// ==========================================
+
+function shfaqGabim(tekst = "") {
+
   gabimi.textContent = tekst;
+
 }
 
-// Validimi i emrit
-function kontrolloEmrin(emri, indexPerjashtuar = -1) {
 
-  if (emri.length === 0) {
-    return "Ju lutem shkruani emrin e studentit.";
-  }
+// ==========================================
+// 5. SHFAQJA E STUDENTËVE
+// ==========================================
 
-  if (emri.length < 3) {
-    return "Emri duhet të ketë të paktën 3 karaktere.";
-  }
-
-  if (emri.length > 60) {
-    return "Emri nuk mund të kalojë 60 karaktere.";
-  }
-
-  // Lejojmë shkronja, hapësira, apostrof dhe vizë
-  const modeli = /^[\p{L}]+(?:[ '-][\p{L}]+)*$/u;
-
-  if (!modeli.test(emri)) {
-    return "Emri duhet të përmbajë vetëm shkronja dhe ndarës të vlefshëm.";
-  }
-
-  // Kontrollojmë studentët e regjistruar
-  const ekziston = studentet.some(function (student, index) {
-
-    if (index === indexPerjashtuar) {
-      return false;
-    }
-
-    return normalizoEmrin(student).toLocaleLowerCase("sq") ===
-      emri.toLocaleLowerCase("sq");
-  });
-
-  if (ekziston) {
-    return "Ky student është regjistruar më parë.";
-  }
-
-  return "";
-}
-
-// Shfaqja e studentëve
 function shfaqStudentet() {
 
   lista.innerHTML = "";
 
-  numriStudenteve.textContent = studentet.length;
+  const numriTotal =
+    sistemi.numeroStudentet();
 
-  const tekstiKerkimit = kerko.value
-    .trim()
-    .toLocaleLowerCase("sq");
+  numriStudenteve.textContent = numriTotal;
 
-  let rezultate = 0;
+  const rezultatet =
+    sistemi.kerkoStudentetMeIndekse(
+      kerko.value
+    );
 
-  studentet.forEach(function (emri, index) {
+  rezultatet.forEach(elementi => {
 
-    if (!emri.toLocaleLowerCase("sq").includes(tekstiKerkimit)) {
+    const studenti = elementi.studenti;
+
+    const index = elementi.index;
+
+    const emri = studenti.merrEmrin();
+
+
+    // Krijimi i elementit të listës
+
+    const rreshti =
+      document.createElement("li");
+
+
+    // Emri i studentit
+
+    const emriStudentit =
+      document.createElement("span");
+
+    emriStudentit.textContent = emri;
+
+
+    // Zona e veprimeve
+
+    const veprimet =
+      document.createElement("div");
+
+    veprimet.className = "veprimet";
+
+
+    // ======================================
+    // BUTONI MODIFIKO
+    // ======================================
+
+    const butoniModifiko =
+      document.createElement("button");
+
+    butoniModifiko.type = "button";
+
+    butoniModifiko.textContent = "Modifiko";
+
+    butoniModifiko.className = "btn-modifiko";
+
+    butoniModifiko.addEventListener(
+      "click",
+      function () {
+
+        const emriIRi = prompt(
+          "Shkruaj emrin e ri:",
+          emri
+        );
+
+        if (emriIRi === null) {
+          return;
+        }
+
+        try {
+
+          sistemi.modifikoStudentin(
+            index,
+            emriIRi
+          );
+
+          shfaqGabim();
+
+          shfaqStudentet();
+
+        } catch (error) {
+
+          shfaqGabim(error.message);
+
+        }
+
+      }
+    );
+
+
+    // ======================================
+    // BUTONI FSHI
+    // ======================================
+
+    const butoniFshi =
+      document.createElement("button");
+
+    butoniFshi.type = "button";
+
+    butoniFshi.textContent = "Fshi";
+
+    butoniFshi.className = "btn-fshi";
+
+    butoniFshi.addEventListener(
+      "click",
+      function () {
+
+        try {
+
+          sistemi.fshiStudentin(index);
+
+          shfaqGabim();
+
+          shfaqStudentet();
+
+        } catch (error) {
+
+          shfaqGabim(error.message);
+
+        }
+
+      }
+    );
+
+
+    // ======================================
+    // NDËRTIMI I RRESHTIT
+    // ======================================
+
+    veprimet.appendChild(butoniModifiko);
+
+    veprimet.appendChild(butoniFshi);
+
+    rreshti.appendChild(emriStudentit);
+
+    rreshti.appendChild(veprimet);
+
+    lista.appendChild(rreshti);
+
+  });
+
+
+  // ========================================
+  // MESAZHET E LISTËS
+  // ========================================
+
+  if (numriTotal === 0) {
+
+    mesazhi.textContent =
+      "Nuk ka studentë të regjistruar.";
+
+  } else if (rezultatet.length === 0) {
+
+    mesazhi.textContent =
+      "Nuk u gjet asnjë student.";
+
+  } else {
+
+    mesazhi.textContent = "";
+
+  }
+
+}
+
+
+// ==========================================
+// 6. REGJISTRIMI I STUDENTIT
+// ==========================================
+
+formulari.addEventListener(
+  "submit",
+  function (event) {
+
+    event.preventDefault();
+
+    if (!sistemi) {
       return;
     }
 
-    rezultate++;
+    try {
 
-    const studenti = document.createElement("li");
-
-    const emriStudentit = document.createElement("span");
-    emriStudentit.textContent = emri;
-
-    const veprimet = document.createElement("div");
-    veprimet.className = "veprimet";
-
-    // MODIFIKO
-    const butoniModifiko = document.createElement("button");
-    butoniModifiko.type = "button";
-    butoniModifiko.textContent = "Modifiko";
-    butoniModifiko.className = "btn-modifiko";
-
-    butoniModifiko.addEventListener("click", function () {
-
-      const pergjigjja = prompt(
-        "Shkruaj emrin e ri:",
-        emri
+      sistemi.regjistroStudentin(
+        fushaEmrit.value
       );
 
-      if (pergjigjja === null) {
-        return;
-      }
+      shfaqGabim();
 
-      const emriIRi = normalizoEmrin(pergjigjja);
-
-      const rezultat = kontrolloEmrin(emriIRi, index);
-
-      if (rezultat !== "") {
-        shfaqGabim(rezultat);
-        return;
-      }
-
-      studentet[index] = emriIRi;
-
-      ruajStudentet();
-      shfaqGabim("");
       shfaqStudentet();
-    });
 
-    // FSHI
-    const butoniFshi = document.createElement("button");
-    butoniFshi.type = "button";
-    butoniFshi.textContent = "Fshi";
-    butoniFshi.className = "btn-fshi";
+      formulari.reset();
 
-    butoniFshi.addEventListener("click", function () {
+      fushaEmrit.focus();
 
-      studentet.splice(index, 1);
+    } catch (error) {
 
-      ruajStudentet();
-      shfaqGabim("");
+      shfaqGabim(error.message);
+
+    }
+
+  }
+);
+
+
+// ==========================================
+// 7. KËRKIMI I STUDENTËVE
+// ==========================================
+
+kerko.addEventListener(
+  "input",
+  function () {
+
+    if (sistemi) {
+
       shfaqStudentet();
-    });
 
-    veprimet.appendChild(butoniModifiko);
-    veprimet.appendChild(butoniFshi);
+    }
 
-    studenti.appendChild(emriStudentit);
-    studenti.appendChild(veprimet);
-
-    lista.appendChild(studenti);
-  });
-
-  // Mesazhet e listës
-  if (studentet.length === 0) {
-    mesazhi.textContent =
-      "Nuk ka studentë të regjistruar.";
-  } else if (rezultate === 0) {
-    mesazhi.textContent =
-      "Nuk u gjet asnjë student.";
-  } else {
-    mesazhi.textContent = "";
   }
-}
+);
 
-// REGJISTRIMI
-formulari.addEventListener("submit", function (event) {
 
-  event.preventDefault();
+// ==========================================
+// 8. PASTRIMI I MESAZHEVE TË GABIMIT
+// ==========================================
 
-  const emri = normalizoEmrin(fushaEmrit.value);
+fushaEmrit.addEventListener(
+  "input",
+  function () {
 
-  const rezultat = kontrolloEmrin(emri);
+    if (sistemi) {
 
-  if (rezultat !== "") {
-    shfaqGabim(rezultat);
-    return;
+      shfaqGabim();
+
+    }
+
   }
+);
 
-  studentet.push(emri);
 
-  ruajStudentet();
-  shfaqGabim("");
+// ==========================================
+// 9. INICIALIZIMI I APLIKACIONIT
+// ==========================================
+
+try {
+
+  const ruajtja = migroTeDhenat();
+
+  sistemi = new MenaxhuesiStudenteve(
+    ruajtja
+  );
+
   shfaqStudentet();
 
-  formulari.reset();
-  fushaEmrit.focus();
-});
+  console.log(
+    "Sistemi OOP u inicializua me sukses."
+  );
 
-// Heqim gabimin kur përdoruesi shkruan përsëri
-fushaEmrit.addEventListener("input", function () {
-  shfaqGabim("");
-});
+} catch (error) {
 
-// KËRKIMI
-kerko.addEventListener("input", shfaqStudentet);
+  shfaqGabim(
+    "Sistemi nuk mund të inicializohet: " +
+    error.message
+  );
 
-// Nisja e aplikacionit
-shfaqStudentet();
+  formulari
+    .querySelectorAll("input, button")
+    .forEach(elementi => {
+
+      elementi.disabled = true;
+
+    });
+
+  kerko.disabled = true;
+
+  mesazhi.textContent =
+    "Të dhënat nuk mund të ngarkohen.";
+
+  console.error(error);
+
+}

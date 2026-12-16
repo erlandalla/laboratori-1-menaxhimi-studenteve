@@ -1,5 +1,5 @@
 
-// Seminar-Laboratori 3
+// Seminar-Laboratori 3 - Commit 04
 // Inxhinieri Programesh
 // Klasa MenaxhuesiStudenteve
 
@@ -22,7 +22,12 @@ export class MenaxhuesiStudenteve {
 
   // Normalizimi i emrit
   #normalizoEmrin(emri) {
-    return emri.trim().normalize("NFC");
+
+    return emri
+      .trim()
+      .replace(/\s+/g, " ")
+      .normalize("NFC");
+
   }
 
   // Validimi i emrit
@@ -52,25 +57,26 @@ export class MenaxhuesiStudenteve {
       return "Emri përmban karaktere të palejuara.";
     }
 
-    // Nuk ka gabime
     return "";
+
   }
 
   // Kontrolli i dublikatave
   #ekzistonStudenti(emri, indexPerjashtuar = -1) {
 
     const emriNormal = this.#normalizoEmrin(emri)
-      .toLowerCase();
+      .toLocaleLowerCase("sq");
 
     return this.#studentet.some((studenti, index) => {
 
       return (
         index !== indexPerjashtuar &&
         this.#normalizoEmrin(studenti.merrEmrin())
-          .toLowerCase() === emriNormal
+          .toLocaleLowerCase("sq") === emriNormal
       );
 
     });
+
   }
 
   // Kontrolli i indeksit
@@ -90,6 +96,7 @@ export class MenaxhuesiStudenteve {
   #perditesoListen(listaERe) {
 
     this.#ruajtja.ruajStudentet(listaERe);
+
     this.#studentet = listaERe;
 
   }
@@ -166,24 +173,42 @@ export class MenaxhuesiStudenteve {
 
   }
 
-  // READ - Kërkimi
-  kerkoStudentet(tekst = "") {
+  // READ - Kërkimi me indekset origjinale
+  kerkoStudentetMeIndekse(tekst = "") {
 
     const kerkimi = this.#normalizoEmrin(tekst)
-      .toLowerCase();
+      .toLocaleLowerCase("sq");
 
     return this.#studentet
-      .filter(studenti => {
 
-        return studenti.merrEmrin()
-          .normalize("NFC")
-          .toLowerCase()
-          .includes(kerkimi);
+      .map((studenti, index) => {
+
+        return {
+          index: index,
+          studenti: new Studenti(
+            studenti.merrEmrin()
+          )
+        };
 
       })
-      .map(studenti => {
-        return new Studenti(studenti.merrEmrin());
+
+      .filter(elementi => {
+
+        return this.#normalizoEmrin(
+          elementi.studenti.merrEmrin()
+        )
+          .toLocaleLowerCase("sq")
+          .includes(kerkimi);
+
       });
+
+  }
+
+  // READ - Kërkimi standard
+  kerkoStudentet(tekst = "") {
+
+    return this.kerkoStudentetMeIndekse(tekst)
+      .map(elementi => elementi.studenti);
 
   }
 
