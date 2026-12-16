@@ -1,136 +1,184 @@
 
-# Diagrami UML i Klasave
+# Diagrami i Klasave - Class Diagram
 
-## Seminar–Laboratori 2
-
-**Projekti:** Menaxhimi i Studentëve
-
-**Lënda:** Inxhinieri Programesh
-
-**Versioni:** 1.0
+## Seminar-Laboratori 3
 
 ## 1. Qëllimi
 
-Diagrami i klasave paraqet modelin
-konceptual objektor të sistemit.
+Diagrami i klasave paraqet strukturën statike
+të sistemit të Menaxhimit të Studentëve.
 
-Ai përdoret për të planifikuar
-organizimin e kodit në fazat
-e ardhshme të zhvillimit.
+Në Laboratorin 2 diagrami përfaqësonte modelin
+konceptual të sistemit.
 
-## 2. Gjendja aktuale
+Në Laboratorin 3 modeli është implementuar
+nëpërmjet klasave JavaScript dhe është përditësuar
+sipas strukturës së kodit.
 
-Aplikacioni aktual përdor HTML,
-CSS dhe JavaScript.
+## 2. Diagrami UML
 
-Studentët ruhen si vargje teksti
-në një strukturë JavaScript.
+![Diagrami i klasave](diagrami-klasave.png)
 
-Të dhënat ruhen në localStorage.
-
-Klasat e paraqitura në këtë dokument
-nuk janë implementuar ende.
+[Skedari burimor Draw.io](diagrami-klasave.drawio)
 
 ## 3. Klasa Studenti
 
-Përfaqëson një student.
+### Përgjegjësia
 
-Atributet:
+Përfaqëson entitetin student dhe menaxhon
+atributin e emrit.
 
-- emri: String
+### Atributet
 
-Metodat:
+| Atributi | Tipi | Dukshmëria |
+|---|---|---|
+| emri | String | Private |
 
-- merrEmrin()
-- ndryshoEmrin()
+### Metodat
 
-## 4. Klasa MenaxhuesiStudenteve
+| Metoda | Përshkrimi |
+|---|---|
+| constructor(emri) | Krijon objektin |
+| merrEmrin() | Kthen emrin |
+| ndryshoEmrin(emri) | Ndryshon emrin |
 
-Menaxhon koleksionin e studentëve.
+Validimi i plotë i rregullave të biznesit
+realizohet nga MenaxhuesiStudenteve.
 
-Atributet:
+## 4. Klasa RuajtjaLokale
 
-- studentet: Studenti[]
+### Përgjegjësia
 
-Metodat:
+Menaxhon ruajtjen dhe rikthimin e të dhënave
+nga localStorage.
 
-- regjistroStudentin()
-- modifikoStudentin()
-- fshiStudentin()
-- kerkoStudentet()
-- numeroStudentet()
-- validoEmrin()
+### Atributet
 
-## 5. Klasa RuajtjaLokale
+| Atributi | Tipi | Dukshmëria |
+|---|---|---|
+| celesi | String | Private |
 
-Menaxhon ruajtjen dhe leximin
-e të dhënave nga localStorage.
+### Metodat
 
-Atributet:
+| Metoda | Përshkrimi |
+|---|---|
+| constructor(celesi) | Konfiguron çelësin |
+| lexoStudentet() | Lexon dhe rikrijon objektet |
+| ruajStudentet(studentet) | Serializon dhe ruan objektet |
 
-- celesi: String
+Klasa mbështet formatin fillestar dhe formatin
+e ri të të dhënave.
 
-Metodat:
+## 5. Klasa MenaxhuesiStudenteve
 
-- lexoStudentet()
-- ruajStudentet()
+### Përgjegjësia
 
-## 6. Marrëdhëniet UML
+Implementon logjikën funksionale të sistemit
+dhe operacionet CRUD.
 
-MenaxhuesiStudenteve menaxhon
-zero ose shumë objekte Studenti.
+### Atributet
 
-MenaxhuesiStudenteve përdor
-RuajtjaLokale për ruajtjen
-dhe leximin e të dhënave.
+| Atributi | Tipi | Dukshmëria |
+|---|---|---|
+| studentet | Studenti[] | Private |
+| ruajtja | RuajtjaLokale | Private |
 
-## 7. Lidhja me kërkesat SRS
+### Metodat publike
 
-RF-01 – Regjistrimi
+| Metoda | Përgjegjësia |
+|---|---|
+| constructor(ruajtja) | Inicializon sistemin |
+| validoEmrin(emri) | Kontrollon vlefshmërinë |
+| regjistroStudentin(emri) | Regjistron studentin |
+| modifikoStudentin(index, emri) | Modifikon studentin |
+| fshiStudentin(index) | Fshin studentin |
+| kerkoStudentet(tekst) | Kërkon studentët |
+| kerkoStudentetMeIndekse(tekst) | Kthen rezultatet dhe indekset origjinale |
+| numeroStudentet() | Kthen numrin total |
 
-RF-02 – Validimi
+### Metodat private
 
-RF-03 – Parandalimi i dublikatave
+| Metoda | Përgjegjësia |
+|---|---|
+| normalizoEmrin(emri) | Normalizon emrin |
+| ekzistonStudenti(emri, index) | Kontrollon dublikatat |
+| kontrolloIndeksin(index) | Verifikon indeksin |
+| perditesoListen(lista) | Ruan dhe përditëson listën |
 
-RF-04 – Shfaqja e listës
+## 6. Marrëdhëniet ndërmjet klasave
 
-RF-05 – Modifikimi
+### MenaxhuesiStudenteve - Studenti
 
-RF-06 – Fshirja
+Lloji: Asociim i orientuar.
 
-RF-07 – Kërkimi
+Një objekt MenaxhuesiStudenteve menaxhon
+zero ose më shumë objekte Studenti.
 
-RF-08 – Numërimi
+Shumëfishësia: 1 me 0..*.
 
-RF-09 – Ruajtja lokale
+### MenaxhuesiStudenteve - RuajtjaLokale
 
-## 8. Kufizimet e modelit
+Lloji: Asociim i orientuar.
 
-Modeli është konceptual.
+Menaxhuesi ruan një referencë ndaj komponentit
+të ruajtjes së të dhënave.
 
-Nuk përfshin ende:
+Komponenti i ruajtjes injektohet në konstruktor.
 
-- Identifikues unik
-- Autentikim
-- Role përdoruesish
-- Bazë të dhënash SQL
-- API
+### RuajtjaLokale - Studenti
 
-Kalimi nga vargjet e tekstit
-te objektet Studenti do të kërkojë
-ndryshime në implementimin ekzistues.
+Lloji: Varësi (Dependency).
 
-## 9. Skedarët e diagramit
+RuajtjaLokale përdor klasën Studenti për
+rikrijimin e objekteve nga të dhënat JSON.
 
-- diagrami-klasave.drawio
-- diagrami-klasave.png
+## 7. Parimet e programimit OOP
 
-## 10. Përfundime
+### Enkapsulimi
 
-Diagrami i klasave shërben si
-bazë për ristrukturimin e aplikacionit
-drejt një modeli objektor.
+Atributet private deklarohen me simbolin #
+dhe nuk aksesohen drejtpërdrejt nga jashtë klasës.
 
-Ai dokumenton përgjegjësitë
-dhe marrëdhëniet e propozuara
-ndërmjet klasave.
+### Abstraksioni
+
+Komponentët ekspozojnë metodat e nevojshme
+pa zbuluar detajet e implementimit të brendshëm.
+
+### Separation of Concerns
+
+Modeli, logjika e biznesit, ruajtja dhe ndërfaqja
+kanë përgjegjësi të ndara.
+
+### Dependency Injection
+
+Komponenti i ruajtjes i transmetohet
+MenaxhuesiStudenteve nëpërmjet konstruktorit.
+
+Kjo mundëson zëvendësimin e tij me një
+implementim të simuluar gjatë testimit.
+
+## 8. Ndryshimet nga modeli konceptual
+
+| Elementi | Ndryshimi |
+|---|---|
+| Studenti | Implementimi me atribut privat |
+| MenaxhuesiStudenteve | Shtimi i metodave ndihmëse private |
+| Kërkimi | Ruajtja e indeksit origjinal |
+| RuajtjaLokale | Mbështetja e dy formateve JSON |
+| Ruajtja | Injektimi i varësisë |
+| Testimi | Izolimi i të dhënave të testimit |
+
+## 9. Kufizimet e modelit
+
+Sistemi nuk implementon trashëgimi të klasave.
+
+Identifikimi i studentëve realizohet ende
+nëpërmjet indeksit në listë.
+
+Në versionet e ardhshme parashikohet
+përdorimi i identifikuesve unikë.
+
+---
+
+Modeli UML përfaqëson implementimin
+e Seminar-Laboratorit 3.
