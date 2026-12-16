@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Testimi i Sistemit - Laboratori 3</title>
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 30px 15px;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #142b50;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    header {
+      background: #142b50;
+      color: white;
+      padding: 30px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+    }
+
+    header p {
+      margin: 0;
+      color: #dbeafe;
+    }
+
+    main {
+      padding: 25px;
+    }
+
+    .statistikat {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .karta {
+      padding: 20px;
+      border: 1px solid #dbe3ed;
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+
+    .karta span {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .karta strong {
+      font-size: 30px;
+    }
+
+    .jeshile {
+      color: #15803d;
+    }
+
+    .kuqe {
+      color: #b91c1c;
+    }
+
+    .progress {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 25px;
+    }
+
+    #progresi {
+      width: 0;
+      height: 100%;
+      background: #15803d;
+      transition: width 0.3s;
+    }
+
+    button {
+      border: none;
+      border-radius: 6px;
+      background: #142b50;
+      color: white;
+      padding: 12px 20px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+
+    button:hover {
+      background: #23456f;
+    }
+
+    .tabela {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th {
+      background: #142b50;
+      color: white;
+      text-align: left;
+      padding: 14px;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .pass {
+      color: #15803d;
+      font-weight: bold;
+    }
+
+    .fail {
+      color: #b91c1c;
+      font-weight: bold;
+    }
+
+    #permbledhja {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f1f5f9;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    footer {
+      padding: 20px;
+      text-align: center;
+      border-top: 1px solid #e2e8f0;
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    @media (max-width: 700px) {
+
+      .statistikat {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      main {
+        padding: 15px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <header>
+
+      <h1>Testimi i Automatizuar i Sistemit</h1>
+
+      <p>
+        Menaxhimi i Studentëve |
+        Seminar-Laboratori 3
+      </p>
+
+    </header>
+
+    <main>
+
+      <div class="statistikat">
+
+        <div class="karta">
+
+          <span>Teste totale</span>
+
+          <strong id="total">0</strong>
+
+        </div>
+
+        <div class="karta">
+
+          <span>Teste të kaluara</span>
+
+          <strong id="kaluan" class="jeshile">
+            0
+          </strong>
+
+        </div>
+
+        <div class="karta">
+
+          <span>Teste të dështuara</span>
+
+          <strong id="deshtuan" class="kuqe">
+            0
+          </strong>
+
+        </div>
+
+        <div class="karta">
+
+          <span>Shkalla e suksesit</span>
+
+          <strong id="suksesi">0%</strong>
+
+        </div>
+
+      </div>
+
+      <div class="progress">
+
+        <div id="progresi"></div>
+
+      </div>
+
+      <button id="ekzekuto">
+        Ekzekuto të gjitha testet
+      </button>
+
+      <div class="tabela">
+
+        <table>
+
+          <thead>
+
+            <tr>
+
+              <th>ID</th>
+              <th>Komponenti</th>
+              <th>Rasti i testimit</th>
+              <th>Rezultati</th>
+              <th>Detaje</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody id="rezultatet"></tbody>
+
+        </table>
+
+      </div>
+
+      <p id="permbledhja" aria-live="polite">
+        Në pritje të ekzekutimit.
+      </p>
+
+    </main>
+
+    <footer>
+
+      Inxhinieri Programesh – FGJM / UPT
+
+      <p>
+        <a href="../index.html">
+          Kthehu te aplikacioni
+        </a>
+      </p>
+
+    </footer>
+
+  </div>
+
+  <script type="module" src="testet.js"></script>
+
+</body>
+
+</html>
