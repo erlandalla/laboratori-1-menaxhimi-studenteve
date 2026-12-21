@@ -1,0 +1,136 @@
+
+# Implementimi i bazës së të dhënave
+
+## Seminar-Laboratori 5
+### Inxhinieri Programesh
+
+**Projekti:** Sistemi i Menaxhimit të Studentëve
+
+**DBMS:** PostgreSQL
+
+**Platforma:** Supabase
+
+## 1. Qëllimi
+
+Implementimi i modelit fizik të databazës,
+bazuar në diagramin ERD dhe kërkesat
+e përcaktuara në fazat e mëparshme.
+
+## 2. Skedarët SQL
+
+- [Krijimi i tabelave](../../database/01_krijimi_tabelave.sql)
+- [Verifikimi i strukturës](../../database/02_verifikimi_struktures.sql)
+
+## 3. Tabelat
+
+| Tabela | Përgjegjësia | Kolona |
+|---|---|---:|
+| grupet | Grupet mësimore | 3 |
+| lendet | Lëndët mësimore | 4 |
+| studentet | Studentët | 7 |
+| regjistrimet | Regjistrimet në lëndë | 4 |
+
+Totali: 4 tabela dhe 18 kolona.
+
+## 4. Rendi i implementimit
+
+1. grupet
+2. lendet
+3. studentet
+4. regjistrimet
+
+## 5. Diagrami ERD
+
+![Diagrami ERD](diagrami-erd.png)
+
+## 6. Kufizimet
+
+- PRIMARY KEY
+- FOREIGN KEY
+- UNIQUE
+- NOT NULL
+- CHECK
+- DEFAULT
+- GENERATED ALWAYS AS IDENTITY
+
+Kufizimet garantojnë integritetin e entitetit,
+integritetin referencial dhe integritetin e domenit.
+
+## 7. Politikat referenciale
+
+| Marrëdhënia | ON DELETE | ON UPDATE |
+|---|---|---|
+| grupet - studentet | RESTRICT | RESTRICT |
+| studentet - regjistrimet | CASCADE | RESTRICT |
+| lendet - regjistrimet | RESTRICT | RESTRICT |
+
+## 8. Indekset
+
+Indekset shtesë:
+
+- idx_studentet_grupi_id
+- idx_regjistrimet_lenda_id
+- idx_studentet_mbiemri_emri
+
+Primary Key dhe UNIQUE krijojnë gjithashtu
+indekset përkatëse në PostgreSQL.
+
+## 9. Siguria
+
+Row Level Security është aktivizuar
+në të katër tabelat.
+
+Privilegjet e aksesit për rolet anon
+dhe authenticated janë kufizuar.
+
+Politikat e autorizimit dhe privilegjet
+e nevojshme do të konfigurohen në Commit 06.
+
+Në këtë fazë nuk lejohet akses nga frontend.
+
+## 10. Transaksionet
+
+Krijimi i strukturës realizohet brenda
+një transaksioni SQL:
+
+BEGIN;
+
+COMMIT;
+
+Skripti nuk përmban DROP TABLE.
+
+Ai duhet të ekzekutohet një herë
+në një skemë pa tabelat përkatëse.
+
+## 11. Verifikimi
+
+| ID | Testi | Rezultati i pritshëm | Statusi |
+|---|---|---|---|
+| DB-TC-07 | Tabelat | 4 tabela | Për t'u testuar |
+| DB-TC-08 | Kolonat | 18 kolona | Për t'u testuar |
+| DB-TC-09 | Kufizimet | PK, FK, UNIQUE, CHECK | Për t'u testuar |
+| DB-TC-10 | Foreign Keys | 3 marrëdhënie | Për t'u testuar |
+| DB-TC-11 | Indekset | 12 indekse | Për t'u testuar |
+| DB-TC-12 | RLS | Aktiv në 4 tabela | Për t'u testuar |
+| DB-TC-13 | Rekordet | 0 rekorde | Për t'u testuar |
+| DB-TC-14 | Aksesi | Frontend i kufizuar | Për t'u testuar |
+
+## 12. Kriteret e pranimit
+
+- [ ] Janë krijuar katër tabelat.
+- [ ] Janë përcaktuar Primary Keys.
+- [ ] Janë implementuar Foreign Keys.
+- [ ] Janë implementuar kufizimet.
+- [ ] Janë krijuar indekset.
+- [ ] Është aktivizuar RLS.
+- [ ] Është kufizuar aksesi nga frontend.
+- [ ] Është verifikuar struktura.
+
+## 13. Përfundime
+
+Implementimi i strukturës së databazës
+përgatit sistemin për operacionet SQL.
+
+Në fazën pasuese do të realizohen
+INSERT, SELECT, UPDATE, DELETE, JOIN,
+filtrimi dhe funksionet agreguese.
