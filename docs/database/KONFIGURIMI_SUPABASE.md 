@@ -1,0 +1,118 @@
+
+# Konfigurimi i Supabase
+
+## Seminar-Laboratori 5
+### Inxhinieri Programesh
+
+**Projekti:** Sistemi i Menaxhimit të Studentëve
+
+## 1. Qëllimi
+
+Krijimi dhe konfigurimi i një baze të dhënash
+PostgreSQL në platformën cloud Supabase.
+
+## 2. Teknologjitë
+
+- PostgreSQL
+- Supabase
+- SQL
+- GitHub
+- StackBlitz
+
+## 3. Konfigurimi i projektit
+
+| Parametri | Vlera e planifikuar |
+|---|---|
+| Organizata | FGJM - Inxhinieri Programesh |
+| Projekti | menaxhimi-studenteve |
+| Platforma | Supabase |
+| DBMS | PostgreSQL |
+| Plani | Free |
+| Rajoni | Europe |
+| Schema | public |
+
+## 4. Hapat e konfigurimit
+
+1. Krijimi i llogarisë në Supabase.
+2. Identifikimi nëpërmjet GitHub.
+3. Krijimi i organizatës.
+4. Krijimi i projektit.
+5. Gjenerimi i fjalëkalimit të databazës.
+6. Përzgjedhja e rajonit.
+7. Inicializimi i PostgreSQL.
+8. Hapja e SQL Editor.
+9. Ekzekutimi i komandave të testimit.
+
+## 5. Parametrat e lidhjes
+
+Project URL:
+
+https://PROJECT_REF.supabase.co
+
+Publishable Key:
+
+YOUR_PUBLISHABLE_KEY
+
+Vlerat e mësipërme janë shembuj dhe jo
+parametra realë të projektit.
+
+## 6. Siguria
+
+Nuk duhet të publikohen:
+
+- Fjalëkalimi i databazës.
+- Secret Key.
+- Service Role Key.
+- Parametrat sekretë të lidhjes direkte.
+
+Publishable Key mund të përdoret në frontend
+me politika të përshtatshme RLS.
+
+Do të përdoren vetëm të dhëna fiktive.
+
+## 7. Testimi i databazës
+
+Skedari i testimit:
+
+[00_kontrolli_lidhjes.sql](../../database/00_kontrolli_lidhjes.sql)
+
+| ID | Testi | Rezultati i pritshëm | Statusi |
+|---|---|---|---|
+| DB-TC-01 | Versioni | Versioni PostgreSQL | Për t'u testuar |
+| DB-TC-02 | Databaza | Emri i databazës | Për t'u testuar |
+| DB-TC-03 | Schema | public | Për t'u testuar |
+| DB-TC-04 | Data dhe ora | Vlera të vlefshme | Për t'u testuar |
+| DB-TC-05 | Ekzekutimi SQL | Lidhja funksionon | Për t'u testuar |
+| DB-TC-06 | Tabelat | Pa tabela të aplikacionit | Për t'u testuar |
+
+
+## 8. Rezultatet
+
+Data e testimit:
+
+Versioni PostgreSQL:
+
+Testet e ekzekutuara:
+
+Testet e kaluara:
+
+Testet e dështuara:
+
+## 9. Verifikimi
+
+- [ ] Llogaria është krijuar.
+- [ ] Organizata është krijuar.
+- [ ] Projekti është inicializuar.
+- [ ] SQL Editor funksionon.
+- [ ] Komandat SQL janë testuar.
+- [ ] Parametrat e lidhjes janë identifikuar.
+- [ ] Nuk janë publikuar kredenciale sekrete.
+
+## 10. Përfundime
+
+Në këtë fazë konfigurohet mjedisi
+PostgreSQL në Supabase.
+
+Krijimi i tabelave dhe implementimi
+i modelit fizik do të realizohen
+në Commit 04.
