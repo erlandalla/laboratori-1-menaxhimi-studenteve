@@ -32,7 +32,7 @@ const SUPABASE_URL =
     "https://oupyiybtgetladpenlvu.supabase.co";
 
 const SUPABASE_KEY =
-    "Vsb_publishable_4ZaDuyi6CvHln_TVDuwjGw_2D9eROcU";
+    "sb_publishable_4ZaDuyi6CvHln_TVDuwjGw_2D9eROcU";
 
 
 // =====================================================
