@@ -2,6 +2,7 @@
 // =====================================================
 // SEMINAR-LABORATORI 5
 // Commit 09 - Testimi i sistemit
+// Versioni i korrigjuar
 // =====================================================
 
 import { StudentiDB }
@@ -20,11 +21,12 @@ import {
 
 
 // =====================================================
-// 01. KONFIGURIMI I TESTIMIT ANONIM
+// 01. KONFIGURIMI SUPABASE
 // =====================================================
 
-// Vendos te njejten URL dhe publishable/anon key
-// qe ke perdorur ne Commit 06.
+// KUJDES:
+// Vendos URL dhe publishable/anon key
+// nga skedari js/supabaseClient.js.
 
 const SUPABASE_URL =
     "https://oupyiybtgetladpenlvu.supabase.co";
@@ -47,28 +49,21 @@ const $ = id => document.getElementById(id);
 const TOTAL_TESTE = 20;
 
 let rezultatet = [];
-
 let neProces = false;
-
 let grupet = [];
-
 let studentiTest = null;
-
 let kodiTest = "";
-
 let emailTest = "";
 
 
 // =====================================================
-// 03. FUNKSIONET E TESTIMIT
+// 03. FUNKSIONET NDIHMESE
 // =====================================================
 
 function assert(kushti, mesazhi) {
 
     if (!kushti) {
-
         throw new Error(mesazhi);
-
     }
 
 }
@@ -79,6 +74,56 @@ function gabimi(error) {
     return error?.message ||
         error?.details ||
         String(error);
+
+}
+
+
+function normalizoMatrikullimin(vlera) {
+
+    return String(vlera ?? "")
+        .trim()
+        .toUpperCase();
+
+}
+
+
+function normalizoEmailin(vlera) {
+
+    return String(vlera ?? "")
+        .trim()
+        .toLowerCase();
+
+}
+
+
+function merrMatrikullimin(studenti) {
+
+    return normalizoMatrikullimin(
+
+        studenti?.nrMatrikullimi ??
+        studenti?.nr_matrikullimi
+
+    );
+
+}
+
+
+function merrGrupinId(studenti) {
+
+    return Number(
+
+        studenti?.grupiId ??
+        studenti?.grupi_id
+
+    );
+
+}
+
+
+function eshteStudentiTest(studenti) {
+
+    return merrMatrikullimin(studenti) ===
+        normalizoMatrikullimin(kodiTest);
 
 }
 
@@ -119,7 +164,6 @@ async function test(id, kategoria, emri, veprimi) {
     const fillimi = performance.now();
 
     let statusi = "PASS";
-
     let detaje = "Testi kaloi.";
 
     try {
@@ -127,15 +171,12 @@ async function test(id, kategoria, emri, veprimi) {
         const rezultati = await veprimi();
 
         if (typeof rezultati === "string") {
-
             detaje = rezultati;
-
         }
 
     } catch (error) {
 
         statusi = "FAIL";
-
         detaje = gabimi(error);
 
     }
@@ -147,15 +188,10 @@ async function test(id, kategoria, emri, veprimi) {
     rezultatet.push({
 
         id,
-
         kategoria,
-
         emri,
-
         statusi,
-
         detaje,
-
         koha
 
     });
@@ -210,15 +246,10 @@ function shfaqRezultatet() {
         const vlerat = [
 
             r.id,
-
             r.kategoria,
-
             r.emri,
-
             r.statusi,
-
             r.detaje,
-
             r.koha + " ms"
 
         ];
@@ -254,11 +285,8 @@ function shfaqKategorite() {
     const kategorite = [
 
         "Unit",
-
         "Integration",
-
         "Security",
-
         "Regression"
 
     ];
@@ -348,15 +376,18 @@ function krijoTeDhenaTesti() {
 
     return {
 
-        nr_matrikullimi: kodiTest,
+        nr_matrikullimi:
+            normalizoMatrikullimin(kodiTest),
 
         emri: "Student",
 
         mbiemri: "Test",
 
-        email: emailTest,
+        email:
+            normalizoEmailin(emailTest),
 
-        grupi_id: Number(grupet[0].id)
+        grupi_id:
+            Number(grupet[0].id)
 
     };
 
@@ -368,6 +399,8 @@ function krijoTeDhenaTesti() {
 // =====================================================
 
 async function unitTesting() {
+
+    // SYS-TC-01
 
     await test(
         "SYS-TC-01",
@@ -388,6 +421,8 @@ async function unitTesting() {
     );
 
 
+    // SYS-TC-02
+
     await test(
         "SYS-TC-02",
         "Unit",
@@ -407,6 +442,8 @@ async function unitTesting() {
     );
 
 
+    // SYS-TC-03 - KORRIGJUAR
+
     await test(
         "SYS-TC-03",
         "Unit",
@@ -420,18 +457,36 @@ async function unitTesting() {
             const db = studenti.toDatabase();
 
             assert(
-                db.nr_matrikullimi === kodiTest,
-                "Matrikullimi nuk u konvertua."
+
+                typeof db.nr_matrikullimi === "string" &&
+
+                normalizoMatrikullimin(
+                    db.nr_matrikullimi
+                ) === kodiTest,
+
+                "Matrikullimi nuk u konvertua. " +
+                "Pritej: " + kodiTest +
+                " | Aktual: " + db.nr_matrikullimi
+
             );
 
             assert(
-                db.email === emailTest,
+
+                typeof db.email === "string" &&
+
+                normalizoEmailin(db.email) === emailTest,
+
                 "Emaili nuk u konvertua."
+
             );
+
+            return "Matrikullimi dhe emaili u verifikuan.";
 
         }
     );
 
+
+    // SYS-TC-04
 
     await test(
         "SYS-TC-04",
@@ -461,6 +516,8 @@ async function unitTesting() {
     );
 
 
+    // SYS-TC-05
+
     await test(
         "SYS-TC-05",
         "Unit",
@@ -472,9 +529,12 @@ async function unitTesting() {
             );
 
             assert(
-                Number(studenti.grupiId) ===
+
+                merrGrupinId(studenti) ===
                 Number(grupet[0].id),
+
                 "Grupi nuk është i saktë."
+
             );
 
         }
@@ -488,6 +548,8 @@ async function unitTesting() {
 // =====================================================
 
 async function integrationTesting() {
+
+    // SYS-TC-06
 
     await test(
         "SYS-TC-06",
@@ -509,6 +571,8 @@ async function integrationTesting() {
     );
 
 
+    // SYS-TC-07
+
     await test(
         "SYS-TC-07",
         "Integration",
@@ -519,6 +583,7 @@ async function integrationTesting() {
                 await menaxhuesi.merrGrupet();
 
             assert(
+                Array.isArray(lista) &&
                 lista.length > 0,
                 "Nuk u gjetën grupe."
             );
@@ -528,6 +593,8 @@ async function integrationTesting() {
         }
     );
 
+
+    // SYS-TC-08
 
     await test(
         "SYS-TC-08",
@@ -548,6 +615,8 @@ async function integrationTesting() {
     );
 
 
+    // SYS-TC-09
+
     await test(
         "SYS-TC-09",
         "Integration",
@@ -567,6 +636,8 @@ async function integrationTesting() {
     );
 
 
+    // SYS-TC-10 - KORRIGJUAR
+
     await test(
         "SYS-TC-10",
         "Integration",
@@ -581,21 +652,40 @@ async function integrationTesting() {
                 await menaxhuesi.merrStudentet();
 
             studentiTest = lista.find(
+                eshteStudentiTest
+            );
 
-                s => s.nrMatrikullimi === kodiTest
+            assert(
+
+                studentiTest,
+
+                "Studenti nuk u identifikua. " +
+                "Matrikullimi: " + kodiTest
 
             );
 
             assert(
-                studentiTest,
-                "Studenti nuk u regjistrua."
+
+                normalizoEmailin(studentiTest.email) ===
+                emailTest,
+
+                "Emaili i studentit nuk përputhet."
+
             );
 
-            return "ID: " + studentiTest.id;
+            assert(
+                studentiTest.id != null,
+                "Studenti nuk ka ID."
+            );
+
+            return "Studenti u regjistrua. ID: " +
+                studentiTest.id;
 
         }
     );
 
+
+    // SYS-TC-11
 
     await test(
         "SYS-TC-11",
@@ -614,13 +704,21 @@ async function integrationTesting() {
                 );
 
             assert(
-                studenti?.nrMatrikullimi === kodiTest,
+
+                studenti &&
+                eshteStudentiTest(studenti),
+
                 "Studenti nuk u gjet."
+
             );
+
+            return "Studenti u lexua sipas ID.";
 
         }
     );
 
+
+    // SYS-TC-12
 
     await test(
         "SYS-TC-12",
@@ -653,9 +751,14 @@ async function integrationTesting() {
                 );
 
             assert(
-                studenti.mbiemri === "Modifikuar",
+
+                studenti?.mbiemri === "Modifikuar",
+
                 "Ndryshimi nuk u ruajt."
+
             );
+
+            return "Modifikimi u ruajt në PostgreSQL.";
 
         }
     );
@@ -667,18 +770,27 @@ async function integrationTesting() {
 // 08. SECURITY TESTING
 // =====================================================
 
-// Kerkese REST pa sesionin e perdoruesit.
-// Publishable/anon key nuk eshte service_role.
-
 async function kerkeseAnonime(tabela, parametrat = "") {
 
     assert(
 
         SUPABASE_URL.startsWith("https://") &&
 
-        !SUPABASE_KEY.startsWith("VENDOS_"),
+        !SUPABASE_URL.includes("VENDOS_") &&
+
+        !SUPABASE_KEY.includes("VENDOS_") &&
+
+        SUPABASE_KEY.length > 20,
 
         "Plotëso konfigurimin Supabase."
+
+    );
+
+    assert(
+
+        !SUPABASE_KEY.startsWith("sb_secret_"),
+
+        "Nuk lejohet përdorimi i secret key."
 
     );
 
@@ -688,19 +800,44 @@ async function kerkeseAnonime(tabela, parametrat = "") {
 
     };
 
-    // Legacy anon key eshte JWT.
-    // Publishable key nuk vendoset si Bearer JWT.
+    // Legacy anon key
 
     if (SUPABASE_KEY.startsWith("eyJ")) {
 
+        const pjesa = SUPABASE_KEY.split(".")[1];
+
+        const payload = JSON.parse(
+
+            atob(
+                pjesa.replaceAll("-", "+")
+                    .replaceAll("_", "/")
+            )
+
+        );
+
+        assert(
+            payload.role === "anon",
+            "Përdor vetëm legacy anon key."
+        );
+
         headers.Authorization =
             `Bearer ${SUPABASE_KEY}`;
+
+    } else {
+
+        assert(
+
+            SUPABASE_KEY.startsWith("sb_publishable_"),
+
+            "Çelësi duhet të jetë publishable ose anon."
+
+        );
 
     }
 
     const url =
 
-        SUPABASE_URL.replace(/\/$/, "") +
+        SUPABASE_URL.trim().replace(/\/+$/, "") +
 
         "/rest/v1/" +
 
@@ -712,14 +849,66 @@ async function kerkeseAnonime(tabela, parametrat = "") {
 
         method: "GET",
 
-        headers
+        headers,
+
+        credentials: "omit",
+
+        cache: "no-store"
 
     });
 
 }
 
 
+async function kontrolloAksesinAnonim(tabela) {
+
+    const response = await kerkeseAnonime(
+
+        tabela,
+
+        "?select=id&limit=1"
+
+    );
+
+    const data = await response.json();
+
+    if (response.ok) {
+
+        assert(
+
+            Array.isArray(data) &&
+            data.length === 0,
+
+            "Tabela " + tabela +
+            " ekspozon rekorde publikisht."
+
+        );
+
+        return "Nuk u ekspozuan rekorde anonime.";
+
+    }
+
+    assert(
+
+        [401, 403].includes(response.status) &&
+
+        data.code === "42501",
+
+        "Përgjigje e papritur: " +
+        response.status +
+        " | " +
+        (data.message || data.code || "")
+
+    );
+
+    return "Aksesi anonim u refuzua.";
+
+}
+
+
 async function securityTesting() {
+
+    // SYS-TC-13
 
     await test(
         "SYS-TC-13",
@@ -738,9 +927,13 @@ async function securityTesting() {
                 "Sesioni nuk është i vlefshëm."
             );
 
+            return "Sesioni është aktiv.";
+
         }
     );
 
+
+    // SYS-TC-14
 
     await test(
         "SYS-TC-14",
@@ -759,8 +952,7 @@ async function securityTesting() {
 
                     ...krijoTeDhenaTesti(),
 
-                    email:
-                        `dup-${emailTest}`
+                    email: `dup-${emailTest}`
 
                 }),
 
@@ -768,15 +960,19 @@ async function securityTesting() {
 
                     error?.code === "23505" ||
 
-                    /ekziston|duplicate|unique/i.test(
+                    /ekziston|duplicate|unique|dublikat/i.test(
                         gabimi(error)
                     )
 
             );
 
+            return "Matrikullimi i dyfishtë u refuzua.";
+
         }
     );
 
+
+    // SYS-TC-15
 
     await test(
         "SYS-TC-15",
@@ -804,15 +1000,19 @@ async function securityTesting() {
 
                     error?.code === "23505" ||
 
-                    /ekziston|duplicate|unique/i.test(
+                    /ekziston|duplicate|unique|dublikat/i.test(
                         gabimi(error)
                     )
 
             );
 
+            return "Emaili i dyfishtë u refuzua.";
+
         }
     );
 
+
+    // SYS-TC-16
 
     await test(
         "SYS-TC-16",
@@ -820,46 +1020,23 @@ async function securityTesting() {
         "Refuzimi i aksesit anonim te studentët",
         async () => {
 
-            const response = await kerkeseAnonime(
-
-                "studentet",
-
-                "?select=id&limit=1"
-
-            );
-
-            if (response.ok) {
-
-                const data = await response.json();
-
-                assert(
-                    Array.isArray(data) &&
-                    data.length === 0,
-                    "Studentët janë të aksesueshëm publikisht."
-                );
-
-                return "RLS nuk ekspozoi rekorde.";
-
-            }
-
-            const data = await response.json();
+            const lista =
+                await menaxhuesi.merrStudentet();
 
             assert(
-
-                [401, 403].includes(response.status) &&
-
-                data.code === "42501",
-
-                "Përgjigje e papritur: " +
-                response.status
-
+                lista.length > 0,
+                "Nuk ka rekorde për verifikimin e RLS."
             );
 
-            return "Aksesi anonim u refuzua.";
+            return kontrolloAksesinAnonim(
+                "studentet"
+            );
 
         }
     );
 
+
+    // SYS-TC-17
 
     await test(
         "SYS-TC-17",
@@ -867,42 +1044,17 @@ async function securityTesting() {
         "Refuzimi i aksesit anonim te regjistrimet",
         async () => {
 
-            const response = await kerkeseAnonime(
-
-                "regjistrimet",
-
-                "?select=id&limit=1"
-
-            );
-
-            if (response.ok) {
-
-                const data = await response.json();
-
-                assert(
-                    Array.isArray(data) &&
-                    data.length === 0,
-                    "Regjistrimet janë publike."
-                );
-
-                return "RLS nuk ekspozoi rekorde.";
-
-            }
-
-            const data = await response.json();
+            const lista =
+                await merrRegjistrimet();
 
             assert(
-
-                [401, 403].includes(response.status) &&
-
-                data.code === "42501",
-
-                "Përgjigje e papritur: " +
-                response.status
-
+                lista.length > 0,
+                "Nuk ka regjistrime për verifikimin e RLS."
             );
 
-            return "Aksesi anonim u refuzua.";
+            return kontrolloAksesinAnonim(
+                "regjistrimet"
+            );
 
         }
     );
@@ -911,10 +1063,12 @@ async function securityTesting() {
 
 
 // =====================================================
-// 09. PERFUNDIMI I CRUD
+// 09. DELETE TESTING
 // =====================================================
 
 async function testiFshirjes() {
+
+    // SYS-TC-18
 
     await test(
         "SYS-TC-18",
@@ -936,15 +1090,15 @@ async function testiFshirjes() {
 
             assert(
 
-                !lista.some(
-                    s => s.nrMatrikullimi === kodiTest
-                ),
+                !lista.some(eshteStudentiTest),
 
                 "Studenti nuk u fshi."
 
             );
 
             studentiTest = null;
+
+            return "Studenti u fshi nga databaza.";
 
         }
     );
@@ -957,6 +1111,8 @@ async function testiFshirjes() {
 // =====================================================
 
 async function regressionTesting() {
+
+    // SYS-TC-19
 
     await test(
         "SYS-TC-19",
@@ -981,16 +1137,20 @@ async function regressionTesting() {
             assert(
 
                 studentet.every(
-                    s => ids.has(Number(s.grupiId))
+                    s => ids.has(merrGrupinId(s))
                 ),
 
                 "U gjet student pa grup të vlefshëm."
 
             );
 
+            return "Integriteti referencial është ruajtur.";
+
         }
     );
 
+
+    // SYS-TC-20
 
     await test(
         "SYS-TC-20",
@@ -1004,7 +1164,7 @@ async function regressionTesting() {
             const matrikullimet = new Set(
 
                 studentet.map(
-                    s => s.nrMatrikullimi
+                    s => merrMatrikullimin(s)
                 )
 
             );
@@ -1012,8 +1172,19 @@ async function regressionTesting() {
             const emailet = new Set(
 
                 studentet.map(
-                    s => s.email
+                    s => normalizoEmailin(s.email)
                 )
+
+            );
+
+            assert(
+
+                studentet.every(
+                    s => merrMatrikullimin(s) &&
+                         normalizoEmailin(s.email)
+                ),
+
+                "Ka matrikullime ose emaile bosh."
 
             );
 
@@ -1027,6 +1198,8 @@ async function regressionTesting() {
 
             );
 
+            return "Nuk u gjetën dublikata.";
+
         }
     );
 
@@ -1034,24 +1207,43 @@ async function regressionTesting() {
 
 
 // =====================================================
-// 11. PASTRIMI I TE DHENAVE TE TESTIMIT
+// 11. PASTRIMI I REKORDEVE TE TESTIMIT
 // =====================================================
+
+function eshteRekordIPerkohshem(studenti) {
+
+    const matrikullimi =
+        merrMatrikullimin(studenti);
+
+    const emaili =
+        normalizoEmailin(studenti.email);
+
+    const matrikullimTesti =
+
+        matrikullimi === kodiTest ||
+
+        matrikullimi === kodiTest + "-D";
+
+    const emailTesti =
+
+        emaili === emailTest ||
+
+        emaili === "dup-" + emailTest;
+
+    return matrikullimTesti && emailTesti;
+
+}
+
 
 async function pastroTestimin() {
 
-    if (!kodiTest) return;
+    if (!kodiTest || !emailTest) return;
 
     const lista =
         await menaxhuesi.merrStudentet();
 
     const testet = lista.filter(
-
-        s =>
-
-            s.nrMatrikullimi === kodiTest ||
-
-            s.nrMatrikullimi === kodiTest + "-D"
-
+        eshteRekordIPerkohshem
     );
 
     for (const studenti of testet) {
@@ -1068,13 +1260,7 @@ async function pastroTestimin() {
     assert(
 
         !kontrolli.some(
-
-            s =>
-
-                s.nrMatrikullimi === kodiTest ||
-
-                s.nrMatrikullimi === kodiTest + "-D"
-
+            eshteRekordIPerkohshem
         ),
 
         "Pastrimi i rekordeve të testimit dështoi."
@@ -1097,26 +1283,14 @@ async function ekzekutoTestet() {
     neProces = true;
 
     rezultatet = [];
-
     studentiTest = null;
-
     grupet = [];
-
-    const identifikuesi =
-        crypto.randomUUID().replaceAll("-", "")
-            .slice(0, 20);
-
-    kodiTest = "SYS-" + identifikuesi;
-
-    emailTest =
-        identifikuesi + "@example.com";
+    kodiTest = "";
+    emailTest = "";
 
     $("runTests").disabled = true;
-
     $("exportReport").disabled = true;
-
     $("loginButton").disabled = true;
-
     $("logoutButton").disabled = true;
 
     $("statusi").textContent =
@@ -1125,10 +1299,26 @@ async function ekzekutoTestet() {
     shfaqRezultatet();
 
     let gabimEkzekutimi = "";
-
     let gabimPastrimi = "";
 
     try {
+
+        // KORRIGJIMI KRYESOR:
+        // Matrikullimi gjenerohet me shkronja te medha.
+
+        const identifikuesi =
+
+            crypto.randomUUID()
+                .replaceAll("-", "")
+                .slice(0, 20)
+                .toUpperCase();
+
+        kodiTest = "SYS-" + identifikuesi;
+
+        emailTest =
+
+            identifikuesi.toLowerCase() +
+            "@example.com";
 
         grupet = await menaxhuesi.merrGrupet();
 
@@ -1164,8 +1354,6 @@ async function ekzekutoTestet() {
         }
 
         neProces = false;
-
-        $("runTests").disabled = false;
 
         $("loginButton").disabled = false;
 
@@ -1222,6 +1410,8 @@ async function ekzekutoTestet() {
 
         }
 
+        await kontrolloSesionin();
+
     }
 
 }
@@ -1236,8 +1426,6 @@ function eksportoRaportin() {
     function csv(vlera) {
 
         let teksti = String(vlera ?? "");
-
-        // Mbrojtje ndaj formulave ne spreadsheet.
 
         if (/^[=+\-@\t\r]/.test(teksti)) {
 
@@ -1258,15 +1446,10 @@ function eksportoRaportin() {
         [
 
             "ID",
-
             "Kategoria",
-
             "Testi",
-
             "Rezultati",
-
             "Detaje",
-
             "Koha_ms"
 
         ],
@@ -1274,15 +1457,10 @@ function eksportoRaportin() {
         ...rezultatet.map(r => [
 
             r.id,
-
             r.kategoria,
-
             r.emri,
-
             r.statusi,
-
             r.detaje,
-
             r.koha
 
         ])
@@ -1443,4 +1621,11 @@ $("exportReport").addEventListener(
 
 );
 
+shfaqRezultatet();
+
 kontrolloSesionin();
+
+
+// =====================================================
+// FUND - COMMIT 09
+// =====================================================
