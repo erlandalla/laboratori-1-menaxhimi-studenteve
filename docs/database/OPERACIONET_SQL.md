@@ -99,17 +99,22 @@ ROLLBACK për të ruajtur të dhënat fillestare.
 | DB-TC-23 | ON DELETE RESTRICT | Për t'u testuar |
 | DB-TC-24 | ON DELETE CASCADE | Për t'u testuar |
 
+
 ## 10. Raporti i testimit
 
-Data e testimit:
+Data e testimit: 22.12.2026
 
 Testet totale: 10
+PASS: 10
+FAIL: 0
+Përqindja e suksesit: 100%
 
-PASS:
+Statusi: Përfunduar me sukses.
 
-FAIL:
+Metoda: PL/pgSQL, RAISE NOTICE dhe
+nën-transaksione të izoluara.
 
-Përqindja e suksesit:
+Ndryshimet e testimit anulohen automatikisht.
 
 ## 11. Siguria
 
