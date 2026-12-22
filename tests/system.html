@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>System Testing | FGJM</title>
+
+    <link rel="stylesheet" href="system.css">
+
+</head>
+
+<body>
+
+<main class="container">
+
+    <header class="hero">
+
+        <p>FGJM - UPT | INXHINIERI PROGRAMESH</p>
+
+        <h1>System Testing Dashboard</h1>
+
+        <span>Seminar-Laboratori 5 - Commit 09</span>
+
+    </header>
+
+    <section class="panel">
+
+        <h2>Autentikimi për testim</h2>
+
+        <form id="loginForm">
+
+            <div class="form-grid">
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Emaili i testimit"
+                    autocomplete="username"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Fjalëkalimi"
+                    autocomplete="current-password"
+                    required
+                >
+
+            </div>
+
+            <button type="submit" id="loginButton">
+                Identifikohu
+            </button>
+
+            <button type="button" id="logoutButton">
+                Dil
+            </button>
+
+        </form>
+
+        <p id="authStatus">
+            Duke kontrolluar sesionin...
+        </p>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Ekzekutimi i testimit</h2>
+
+        <p>
+            Unit Testing, Integration Testing,
+            Security Testing dhe Regression Testing.
+        </p>
+
+        <button id="runTests" disabled>
+            Ekzekuto testet
+        </button>
+
+        <button id="exportReport" disabled>
+            Eksporto raportin CSV
+        </button>
+
+        <p id="statusi" role="status" aria-live="polite">
+            Në pritje të testimit.
+        </p>
+
+    </section>
+
+    <section class="stats">
+
+        <article class="stat">
+
+            <span>Total testesh</span>
+
+            <strong id="total">0</strong>
+
+        </article>
+
+        <article class="stat">
+
+            <span>PASS</span>
+
+            <strong id="passed" class="pass">0</strong>
+
+        </article>
+
+        <article class="stat">
+
+            <span>FAIL</span>
+
+            <strong id="failed" class="fail">0</strong>
+
+        </article>
+
+        <article class="stat">
+
+            <span>Suksesi</span>
+
+            <strong id="percentage">0%</strong>
+
+        </article>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Progresi i testimit</h2>
+
+        <div class="progress-track">
+
+            <div id="progressBar"></div>
+
+        </div>
+
+        <p id="progressText">0 / 20 teste</p>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Rezultatet sipas kategorive</h2>
+
+        <div id="categories"></div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Raporti i detajuar</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Kategoria</th>
+                        <th>Testi</th>
+                        <th>Rezultati</th>
+                        <th>Detaje</th>
+                        <th>Koha</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="results"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        Fakulteti i Gjeologjisë dhe i Minierave
+
+        <br>
+
+        Universiteti Politeknik i Tiranës
+
+        <br>
+
+        Inxhinieri Programesh |
+        MSc. Erland Alla | 2026-2027
+
+    </footer>
+
+</main>
+
+<script type="module" src="testetSistemit.js"></script>
+
+</body>
+
+</html>
