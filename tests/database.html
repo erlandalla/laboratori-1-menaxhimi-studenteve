@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Database Connection Test</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #f4f6fa;
+            font-family: Arial, sans-serif;
+            color: #142b50;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        header {
+            background: #142b50;
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        header small {
+            color: #cbd5e1;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            margin: 15px 0 10px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 22px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #64748b;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat span {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 32px;
+            margin-top: 12px;
+        }
+
+        button {
+            background: #142b50;
+            color: white;
+            border: none;
+            padding: 13px 24px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #315a85;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: wait;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 13px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #f1f5f9;
+        }
+
+        .pass {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .fail {
+            color: #b91c1c;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 13px;
+            color: #64748b;
+            padding: 15px;
+        }
+
+        a {
+            color: #315a85;
+        }
+
+        @media (max-width: 650px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            header {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<main class="container">
+
+    <header>
+
+        <small>
+            FGJM - UPT | INXHINIERI PROGRAMESH
+        </small>
+
+        <h1>Database Connection Test</h1>
+
+        <p>Seminar-Laboratori 5 - Commit 06</p>
+
+    </header>
+
+    <section class="panel">
+
+        <h2>PostgreSQL / Supabase</h2>
+
+        <p>
+            Statusi:
+            <span id="statusi" class="status">
+                Pa testuar
+            </span>
+        </p>
+
+        <button id="ekzekuto">
+            Ekzekuto testet
+        </button>
+
+    </section>
+
+    <section class="stats">
+
+        <div class="stat">
+            <span>Studentë</span>
+            <strong id="studentet">-</strong>
+        </div>
+
+        <div class="stat">
+            <span>Grupe</span>
+            <strong id="grupet">-</strong>
+        </div>
+
+        <div class="stat">
+            <span>Lëndë</span>
+            <strong id="lendet">-</strong>
+        </div>
+
+        <div class="stat">
+            <span>Regjistrime</span>
+            <strong id="regjistrimet">-</strong>
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Raporti i testimit</h2>
+
+        <p id="permbledhja">
+            Testet nuk janë ekzekutuar.
+        </p>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Testi</th>
+                        <th>Rezultati</th>
+                        <th>Detaje</th>
+                    </tr>
+                </thead>
+
+                <tbody id="rezultatet"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <section class="panel">
+
+        <h2>Studentët nga databaza</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Matrikullimi</th>
+                        <th>Emri</th>
+                        <th>Mbiemri</th>
+                        <th>Grupi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="listaStudenteve"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        Fakulteti i Gjeologjisë dhe i Minierave
+        <br>
+        Universiteti Politeknik i Tiranës
+
+        <p>
+            <a href="../index.html">
+                Kthehu te aplikacioni kryesor
+            </a>
+        </p>
+
+    </footer>
+
+</main>
+
+<script type="module" src="testetDatabase.js"></script>
+
+</body>
+</html>
