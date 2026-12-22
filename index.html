@@ -4,92 +4,524 @@
 
 <head>
 
-  <meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-  <title>Menaxhimi i Studentëve</title>
+    <title>Student Manager | FGJM</title>
 
-  <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css">
 
 </head>
 
 <body>
 
-  <main class="container">
+<!-- =================================================
+     AUTENTIKIMI
+================================================== -->
 
-    <h1>Menaxhimi i Studentëve</h1>
+<section id="loginPage" class="login-page">
 
-    <p class="nentitull">
-      Seminar-Laboratori 3 – Inxhinieri Programesh
-    </p>
+    <div class="login-card">
 
-    <section>
+        <div class="brand-symbol">SM</div>
 
-      <h2>Regjistrimi i studentit</h2>
+        <p class="eyebrow">FGJM · UPT</p>
 
-      <form id="studentForm" novalidate>
+        <h1>Student Manager</h1>
 
-        <input
-          type="text"
-          id="emri"
-          placeholder="Emri i studentit"
-          aria-label="Emri i studentit"
-          aria-describedby="gabimi"
-          required
-        >
+        <p class="muted">
+            Sistemi i Menaxhimit të Studentëve
+        </p>
 
-        <button type="submit">
-          Shto studentin
-        </button>
+        <form id="loginForm">
 
-      </form>
+            <div class="field">
 
-      <p id="gabimi" role="alert"></p>
+                <label for="loginEmail">Email</label>
 
-    </section>
+                <input
+                    type="email"
+                    id="loginEmail"
+                    autocomplete="username"
+                    placeholder="Emaili juaj"
+                    required
+                >
 
-    <section>
+            </div>
 
-      <p class="statistika">
+            <div class="field">
 
-        Numri total i studentëve:
+                <label for="loginPassword">
+                    Fjalëkalimi
+                </label>
 
-        <strong id="numriStudenteve">0</strong>
+                <input
+                    type="password"
+                    id="loginPassword"
+                    autocomplete="current-password"
+                    placeholder="Fjalëkalimi juaj"
+                    required
+                >
 
-      </p>
+            </div>
 
-    </section>
+            <button
+                type="submit"
+                id="loginButton"
+                class="btn btn-primary full-width"
+            >
+                Identifikohu
+            </button>
 
-    <section class="seksioni-kerko">
+        </form>
 
-      <label for="kerko">
-        Kërko student
-      </label>
+        <p id="loginMessage"
+           class="message"
+           role="status"
+           aria-live="polite"></p>
 
-      <input
-        type="search"
-        id="kerko"
-        placeholder="Kërko sipas emrit..."
-        autocomplete="off"
-      >
+        <div class="login-footer">
+            Universiteti Politeknik i Tiranës
+            <br>
+            Inxhinieri Programesh · 2026–2027
+        </div>
 
-    </section>
+    </div>
 
-    <section>
+</section>
 
-      <h2>Lista e studentëve</h2>
 
-      <p id="mesazhi" aria-live="polite"></p>
+<!-- =================================================
+     APLIKACIONI KRYESOR
+================================================== -->
 
-      <ul id="lista"></ul>
+<div id="appPage" hidden>
 
-    </section>
+    <header class="topbar">
 
-  </main>
+        <div class="brand">
 
-  <script type="module" src="js/script.js"></script>
+            <div class="brand-symbol small">SM</div>
+
+            <div>
+                <strong>Student Manager</strong>
+                <span>FGJM · UPT</span>
+            </div>
+
+        </div>
+
+        <div class="user-area">
+
+            <div class="user-info">
+
+                <span>Përdoruesi</span>
+
+                <strong id="userEmail">-</strong>
+
+            </div>
+
+            <button
+                id="logoutButton"
+                class="btn btn-outline-light"
+            >
+                Dil
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <section class="page-heading">
+
+            <div>
+
+                <p class="eyebrow">
+                    PANELI I ADMINISTRIMIT
+                </p>
+
+                <h1>Menaxhimi i studentëve</h1>
+
+                <p class="muted">
+                    Regjistro, modifiko dhe administro
+                    studentët në databazën PostgreSQL.
+                </p>
+
+            </div>
+
+            <div id="connectionStatus"
+                 class="connection-status">
+
+                <span class="status-dot"></span>
+
+                <span id="connectionText">
+                    Duke u lidhur...
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTIKAT -->
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+
+                <span class="stat-label">
+                    Studentë
+                </span>
+
+                <strong id="totalStudents">-</strong>
+
+                <small>Studentë të regjistruar</small>
+
+            </article>
+
+            <article class="stat-card">
+
+                <span class="stat-label">
+                    Grupe
+                </span>
+
+                <strong id="totalGroups">-</strong>
+
+                <small>Grupe mësimore</small>
+
+            </article>
+
+            <article class="stat-card">
+
+                <span class="stat-label">
+                    Lëndë
+                </span>
+
+                <strong id="totalSubjects">-</strong>
+
+                <small>Lëndë në databazë</small>
+
+            </article>
+
+            <article class="stat-card">
+
+                <span class="stat-label">
+                    Regjistrime
+                </span>
+
+                <strong id="totalEnrollments">-</strong>
+
+                <small>Regjistrime në lëndë</small>
+
+            </article>
+
+        </section>
+
+
+        <!-- FORMULARI I STUDENTIT -->
+
+        <section class="panel" id="studentPanel">
+
+            <div class="panel-heading">
+
+                <div>
+
+                    <h2 id="formTitle">
+                        Regjistro student të ri
+                    </h2>
+
+                    <p class="muted">
+                        Plotëso të dhënat e studentit.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <form id="studentForm">
+
+                <div class="form-grid">
+
+                    <div class="field">
+
+                        <label for="matrikullimi">
+                            Numri i matrikullimit
+                        </label>
+
+                        <input
+                            type="text"
+                            id="matrikullimi"
+                            maxlength="30"
+                            placeholder="P.sh. ST009"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="emri">Emri</label>
+
+                        <input
+                            type="text"
+                            id="emri"
+                            maxlength="60"
+                            placeholder="Emri"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="mbiemri">
+                            Mbiemri
+                        </label>
+
+                        <input
+                            type="text"
+                            id="mbiemri"
+                            maxlength="60"
+                            placeholder="Mbiemri"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="emailStudentit">
+                            Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="emailStudentit"
+                            maxlength="254"
+                            placeholder="student@example.com"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="grupi">
+                            Grupi mësimor
+                        </label>
+
+                        <select id="grupi" required>
+
+                            <option value="">
+                                Zgjidh grupin
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button
+                        type="submit"
+                        id="saveButton"
+                        class="btn btn-primary"
+                    >
+                        Regjistro studentin
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancelButton"
+                        class="btn btn-secondary"
+                        hidden
+                    >
+                        Anulo modifikimin
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p id="appMessage"
+               class="message"
+               role="status"
+               aria-live="polite"></p>
+
+        </section>
+
+
+        <!-- LISTA E STUDENTEVE -->
+
+        <section class="panel">
+
+            <div class="panel-heading">
+
+                <div>
+
+                    <h2>Lista e studentëve</h2>
+
+                    <p class="muted">
+                        Të dhënat nga PostgreSQL.
+                    </p>
+
+                </div>
+
+                <button
+                    id="refreshButton"
+                    class="btn btn-secondary"
+                >
+                    Rifresko
+                </button>
+
+            </div>
+
+            <div class="filters">
+
+                <div class="field search-field">
+
+                    <label for="kerko">
+                        Kërko student
+                    </label>
+
+                    <input
+                        type="search"
+                        id="kerko"
+                        placeholder="Emër, mbiemër, email..."
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label for="filterGrupi">
+                        Filtro sipas grupit
+                    </label>
+
+                    <select id="filterGrupi">
+
+                        <option value="">
+                            Të gjitha grupet
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Nr.</th>
+                            <th>Matrikullimi</th>
+                            <th>Studenti</th>
+                            <th>Email</th>
+                            <th>Grupi</th>
+                            <th>Veprime</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="listaStudenteve"></tbody>
+
+                </table>
+
+            </div>
+
+            <p id="emptyState"
+               class="empty-state"
+               hidden>
+                Nuk u gjet asnjë student.
+            </p>
+
+            <div class="table-footer">
+
+                <span id="tableSummary">
+                    Duke ngarkuar...
+                </span>
+
+                <span>PostgreSQL / Supabase</span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="app-footer">
+
+        <strong>
+            Fakulteti i Gjeologjisë dhe i Minierave
+        </strong>
+
+        <p>
+            Universiteti Politeknik i Tiranës
+        </p>
+
+        <p>
+            Inxhinieri Programesh |
+            MSc. Erland Alla |
+            2026–2027
+        </p>
+
+    </footer>
+
+</div>
+
+
+<!-- =================================================
+     KONFIRMIMI I FSHIRJES
+================================================== -->
+
+<dialog id="deleteDialog">
+
+    <div class="dialog-content">
+
+        <h2>Konfirmo fshirjen</h2>
+
+        <p id="deleteMessage"></p>
+
+        <p class="warning-text">
+            Ky veprim fshin edhe regjistrimet e
+            studentit në lëndët përkatëse.
+        </p>
+
+        <div class="form-actions">
+
+            <button
+                id="cancelDelete"
+                class="btn btn-secondary"
+            >
+                Anulo
+            </button>
+
+            <button
+                id="confirmDelete"
+                class="btn btn-danger"
+            >
+                Fshi studentin
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+
+<script type="module" src="js/script.js"></script>
 
 </body>
 
