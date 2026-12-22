@@ -1,58 +1,63 @@
 
-# Matrica e gjurmueshmërisë së kërkesave
+# Matrica e Gjurmueshmërisë së Kërkesave
 
-## Seminar-Laboratori 5
+## 1. Qëllimi
 
-## 1. Kërkesat funksionale
+Matrica lidh kërkesat e databazës me implementimin
+dhe rastet përkatëse të testimit.
 
-| ID | Kërkesa | Implementimi | Testi | Mbulimi |
-|---|---|---|---|---|
-| RF-DB-01 | Regjistrimi | regjistroStudentin() | SYS-TC-10, UAT-03 | I plotë |
-| RF-DB-02 | Leximi | merrStudentet() | SYS-TC-06, SYS-TC-11 | I plotë |
-| RF-DB-03 | Modifikimi | modifikoStudentin() | SYS-TC-12, UAT-07 | I plotë |
-| RF-DB-04 | Fshirja | fshiStudentin() | SYS-TC-18, UAT-12 | I plotë |
-| RF-DB-05 | Grupet | merrGrupet() | SYS-TC-07 | I pjesshëm |
-| RF-DB-06 | Lëndët | merrLendet() | SYS-TC-08 | I pjesshëm |
-| RF-DB-07 | Regjistrimet | merrRegjistrimet() | SYS-TC-09 | I pjesshëm |
-| RF-DB-08 | Kërkimi | filtroStudentet() | UAT-09 | I plotë |
-| RF-DB-09 | Filtrimi | filtroStudentet() | UAT-10 | I plotë |
-| RF-DB-10 | Numërimi | ngarkoTeDhenat() | Kontroll SQL dhe UI | I plotë |
-| RF-DB-11 | Validimi | StudentiDB dhe Constraints | UAT-04, UAT-05 | I pjesshëm |
-| RF-DB-12 | Dublikatat | UNIQUE Constraints | SYS-TC-14, SYS-TC-15 | I plotë |
+## 2. Kërkesat funksionale
 
-## 2. Kërkesat jofunksionale
-
-| ID | Kërkesa | Mekanizmi | Verifikimi |
+| ID | Kërkesa | Implementimi | Testi |
 |---|---|---|---|
-| RNF-DB-01 | Integriteti | PK, FK, UNIQUE, CHECK | SQL dhe testet CRUD |
+| RF-DB-01 | Regjistrimi | INSERT / OOP | SYS-TC-10 |
+| RF-DB-02 | Leximi | SELECT / OOP | SYS-TC-06, 11 |
+| RF-DB-03 | Modifikimi | UPDATE / OOP | SYS-TC-12 |
+| RF-DB-04 | Fshirja | DELETE / OOP | SYS-TC-18 |
+| RF-DB-05 | Grupet | Tabela grupet | SYS-TC-07 |
+| RF-DB-06 | Lëndët | Tabela lendet | SYS-TC-08 |
+| RF-DB-07 | Regjistrimet | Tabela regjistrimet | SYS-TC-09, DB-TC-21 |
+| RF-DB-08 | Kërkimi | Ndërfaqja / JavaScript | Test manual |
+| RF-DB-09 | Filtrimi sipas grupit | Ndërfaqja / JavaScript | Test manual |
+| RF-DB-10 | Numërimi | COUNT / JavaScript | Test manual |
+| RF-DB-11 | Validimi | OOP / CHECK | DB-TC-18, 19, 20 |
+| RF-DB-12 | Dublikatat | UNIQUE | SYS-TC-14, 15, 20 |
+
+## 3. Kërkesat jofunksionale
+
+| ID | Kërkesa | Implementimi | Verifikimi |
+|---|---|---|---|
+| RNF-DB-01 | Integriteti | PK, FK, UNIQUE | SYS-TC-19, 20 |
 | RNF-DB-02 | Siguria | Auth dhe RLS | SYS-TC-13, 16, 17 |
-| RNF-DB-03 | Disponueshmëria | Supabase | Testimi i lidhjes |
-| RNF-DB-04 | Performanca | Indekse dhe async | Matje orientuese |
-| RNF-DB-05 | Mirëmbajtja | Arkitektura OOP | Code Review |
-| RNF-DB-06 | Shkallëzueshmëria | Modeli relacional | Analizë arkitekturore |
-| RNF-DB-07 | Privatësia | RLS dhe autorizimi | Testimi i aksesit |
+| RNF-DB-03 | Disponueshmëria | Supabase | Test lidhjeje |
+| RNF-DB-04 | Performanca | Indekset SQL | Matje orientuese |
+| RNF-DB-05 | Mirëmbajtja | OOP dhe modulariteti | Rishikim kodi |
+| RNF-DB-06 | Shkallëzueshmëria | PostgreSQL | Rishikim arkitekture |
+| RNF-DB-07 | Privatësia | RLS dhe të dhëna fiktive | Rishikim sigurie |
 
-## 3. Interpretimi
+## 4. Rregullat e biznesit
 
-Mbulimi i plotë tregon se funksionaliteti
-është implementuar dhe ka raste testimi.
+| Rregulli | Mekanizmi |
+|---|---|
+| Identifikues unik | PRIMARY KEY |
+| Matrikullim unik | UNIQUE |
+| Email unik | UNIQUE |
+| Emri dhe mbiemri jo bosh | NOT NULL / CHECK |
+| Grupi duhet të ekzistojë | FOREIGN KEY |
+| Kodi i lëndës unik | UNIQUE |
+| Kreditet pozitive | CHECK |
+| Regjistrim unik student-lëndë | UNIQUE |
+| Fshirja e varësive të studentit | ON DELETE CASCADE |
+| Mbrojtja e grupeve të referuara | ON DELETE RESTRICT |
 
-Ai nuk nënkupton automatikisht që testet
-kanë kaluar.
+## 5. Interpretimi
 
-Mbulimi i pjesshëm tregon se vetëm një
-pjesë e kërkesës është implementuar
-ose verifikuar.
+Testet e automatizuara verifikojnë funksionalitetet
+e mbuluara nga rastet përkatëse të testimit.
 
-Grupet, lëndët dhe regjistrimet
-menaxhohen në nivel databaze, ndërsa
-ndërfaqja aktuale ofron leximin e tyre.
+Kërkimi, filtrimi dhe numërimi në ndërfaqe kërkojnë
+gjithashtu verifikim manual.
 
-Kërkesat e performancës, disponueshmërisë
-dhe shkallëzueshmërisë kërkojnë testime
-shtesë për verifikim të plotë.
-
-## 4. Statusi përfundimtar
-
-Statusi përcaktohet pas ekzekutimit
-dhe dokumentimit të testeve.
+Disponueshmëria afatgjatë, performanca nën ngarkesë
+dhe shkallëzueshmëria nuk konsiderohen plotësisht
+të verifikuara vetëm nga testet funksionale.

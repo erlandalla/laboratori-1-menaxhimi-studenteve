@@ -1,220 +1,220 @@
 
 # Sistemi i Menaxhimit të Studentëve
 
-## Inxhinieri Programesh
+## Universiteti Politeknik i Tiranës
 
-**Universiteti Politeknik i Tiranës**  
-**Fakulteti i Gjeologjisë dhe i Minierave**  
-**Viti akademik: 2026–2027**  
-**Pedagog: MSc. Erland Alla**
+**Fakulteti:** Fakulteti i Gjeologjisë dhe i Minierave  
+**Lënda:** Inxhinieri Programesh  
+**Pedagogu:** MSc. Erland Alla  
+**Viti akademik:** 2026-2027  
+**Versioni:** Lab 05 - v1.0
 
 ---
 
 ## 1. Përshkrimi i projektit
 
 Sistemi i Menaxhimit të Studentëve është një aplikacion
-web edukativ, i zhvilluar në mënyrë inkrementale gjatë
-seminareve dhe laboratorëve të lëndës Inxhinieri Programesh.
+Web i zhvilluar në kuadër të lëndës Inxhinieri Programesh.
 
-Projekti demonstron zbatimin praktik të ciklit të jetës
-së zhvillimit të programeve (SDLC), duke përfshirë:
+Projekti demonstron ciklin e zhvillimit të një sistemi
+software, duke filluar nga analiza e kërkesave, modelimi,
+implementimi, testimi dhe deri te publikimi i sistemit.
 
-- Analizën e kërkesave.
-- Specifikimin e kërkesave të programit (SRS).
-- Modelimin UML.
-- Projektimin e arkitekturës.
-- Implementimin e programit.
-- Programimin e orientuar nga objektet (OOP).
-- Testimin manual dhe të automatizuar.
-- Kontrollin e versioneve me Git dhe GitHub.
-- Dokumentimin dhe publikimin e versioneve.
+Në Laboratorin 5, sistemi integrohet me një bazë
+relacionale të të dhënave PostgreSQL, të administruar
+nëpërmjet platformës Supabase.
 
-## 2. Zhvillimi inkremental
+## 2. Objektivat e projektit
 
-| Laboratori | Përmbajtja | Versioni |
-|---|---|---|
-| Laboratori 1 | Implementimi fillestar dhe funksionet CRUD | lab-01-v1.0 |
-| Laboratori 2 | Analiza e kërkesave, SRS dhe modelimi UML | lab-02-v1.0 |
-| Laboratori 3 | Arkitektura OOP, refaktorimi dhe testimi | lab-03-v1.0 |
+- Analiza e kërkesave funksionale dhe jofunksionale.
+- Modelimi i sistemit nëpërmjet diagrameve UML.
+- Programimi i orientuar nga objektet (OOP).
+- Projektimi i bazës relacionale të të dhënave.
+- Modelimi ERD dhe normalizimi deri në 3NF.
+- Implementimi i operacioneve CRUD.
+- Integrimi i JavaScript me PostgreSQL.
+- Autentikimi dhe kontrolli i aksesit.
+- Testimi dhe dokumentimi i sistemit.
+- Menaxhimi i versioneve në GitHub.
 
-## 3. Funksionalitetet
-
-- Regjistrimi i studentëve.
-- Shfaqja e listës së studentëve.
-- Modifikimi i studentëve.
-- Fshirja e studentëve.
-- Kërkimi dinamik sipas emrit.
-- Numërimi automatik i studentëve.
-- Validimi i të dhënave.
-- Parandalimi i dublikatave.
-- Ruajtja lokale e të dhënave.
-- Migrimi i formatit të mëparshëm të të dhënave.
-- Testimi i automatizuar i klasave.
-
-## 4. Teknologjitë
+## 3. Teknologjitë e përdorura
 
 | Teknologjia | Përdorimi |
 |---|---|
 | HTML5 | Struktura e ndërfaqes |
-| CSS3 | Dizajni dhe paraqitja grafike |
-| JavaScript ES6+ | Logjika funksionale |
-| JavaScript Classes | Programimi OOP |
-| ES Modules | Organizimi modular i kodit |
-| JSON | Serializimi i të dhënave |
-| localStorage | Ruajtja lokale |
-| Vite | Serveri i zhvillimit |
+| CSS3 | Dizajni i aplikacionit |
+| JavaScript | Logjika e sistemit |
+| OOP | Organizimi i klasave |
+| PostgreSQL | Baza relacionale e të dhënave |
+| SQL | Manipulimi dhe kërkimi i të dhënave |
+| Supabase | Databaza, API dhe autentikimi |
+| RLS | Kontrolli i aksesit në rekorde |
 | Git | Kontrolli i versioneve |
-| GitHub | Menaxhimi i repository-t |
+| GitHub | Menaxhimi i repository |
 | StackBlitz | Mjedisi i zhvillimit |
-| diagrams.net | Modelimi UML |
+| diagrams.net | Modelimi UML dhe ERD |
+| Markdown | Dokumentimi teknik |
+
+## 4. Funksionalitetet kryesore
+
+- Autentikimi i përdoruesit.
+- Regjistrimi i studentëve.
+- Shfaqja e listës së studentëve.
+- Modifikimi i të dhënave.
+- Fshirja e studentëve.
+- Kërkimi i studentëve.
+- Organizimi i studentëve sipas grupeve.
+- Numërimi i studentëve.
+- Kontrolli i vlefshmërisë së të dhënave.
+- Parandalimi i matrikullimeve të dyfishta.
+- Parandalimi i emaileve të dyfishta.
+- Ruajtja e të dhënave në PostgreSQL.
+- Kontrolli i aksesit në databazë.
 
 ## 5. Arkitektura e sistemit
 
-Aplikacioni është organizuar sipas parimit
-Separation of Concerns, duke ndarë përgjegjësitë
-e ndërfaqes, logjikës dhe ruajtjes së të dhënave.
-
 ```mermaid
 flowchart TD
-    A[index.html - Nderfaqja] --> B[script.js - Eventet]
-    B --> C[MenaxhuesiStudenteve]
-    C --> D[Studenti]
-    C --> E[RuajtjaLokale]
-    E --> F[localStorage]
-    E -. Rikrijon objektet .-> D
+    A[Perdoruesi] --> B[HTML dhe CSS]
+    B --> C[JavaScript]
+    C --> D[Klasat OOP]
+    D --> E[Supabase Client]
+    E --> F[Supabase API]
+    E --> G[Supabase Auth]
+    F --> H[Row Level Security]
+    H --> I[(PostgreSQL)]
 ```
 
-### Komponentët kryesorë
+Sistemi organizohet në shtresa të veçanta:
 
-| Komponenti | Përgjegjësia |
+1. Shtresa e prezantimit.
+2. Shtresa e logjikës së aplikacionit.
+3. Shtresa e aksesit në të dhëna.
+4. Shtresa e autentikimit dhe autorizimit.
+5. Shtresa e ruajtjes së të dhënave.
+
+## 6. Modeli i bazës së të dhënave
+
+Baza e të dhënave përmban katër tabela:
+
+| Tabela | Përshkrimi |
 |---|---|
-| Studenti | Modelimi i entitetit student |
-| MenaxhuesiStudenteve | Logjika e biznesit dhe operacionet CRUD |
-| RuajtjaLokale | Leximi dhe ruajtja e të dhënave |
-| script.js | Komunikimi me ndërfaqen |
-| testet.js | Ekzekutimi i testeve të automatizuara |
+| studentet | Të dhënat e studentëve |
+| grupet | Grupet mësimore |
+| lendet | Lëndët dhe kreditet |
+| regjistrimet | Regjistrimet e studentëve në lëndë |
 
-## 6. Konceptet OOP të implementuara
+### Diagrami ERD
 
-- Klasa dhe objekte.
-- Konstruktorët.
-- Atributet private.
-- Metodat publike dhe private.
-- Enkapsulimi.
-- Abstraksioni.
-- Bashkëpunimi ndërmjet objekteve.
-- Injektimi i varësive (Dependency Injection).
+```mermaid
+erDiagram
+    GRUPET ||--o{ STUDENTET : permban
+    STUDENTET ||--o{ REGJISTRIMET : kryen
+    LENDET ||--o{ REGJISTRIMET : perfshin
+```
 
-## 7. Dokumentacioni
+Modeli është normalizuar deri në Formën e Tretë
+Normale (3NF).
 
-### Analiza dhe specifikimi
+## 7. Operacionet CRUD
 
-- [Dokumenti SRS](docs/SRS.md)
-- [Verifikimi i Laboratorit 2](docs/VERIFIKIMI_LABORATORIT_2.md)
+| Operacioni | SQL | Përshkrimi |
+|---|---|---|
+| Create | INSERT | Regjistrimi i studentit |
+| Read | SELECT | Leximi i të dhënave |
+| Update | UPDATE | Modifikimi i studentit |
+| Delete | DELETE | Fshirja e studentit |
 
-### Modelimi UML
+## 8. Siguria
 
-- [Diagrami i rasteve të përdorimit](docs/uml/USE_CASE.md)
-- [Diagrami i aktiviteteve](docs/uml/ACTIVITY.md)
-- [Diagrami i klasave](docs/uml/CLASS.md)
+Sistemi përdor:
 
-![Diagrami i klasave](docs/uml/diagrami-klasave.png)
+- Supabase Authentication.
+- Row Level Security (RLS).
+- Kontrollin e sesionit.
+- Autorizimin e përdoruesve.
+- Kufizimet PRIMARY KEY dhe FOREIGN KEY.
+- Kufizimet UNIQUE, NOT NULL dhe CHECK.
+- Validimin e të dhënave në aplikacion.
 
-### Testimi
+Çelësat sekretë, fjalëkalimet dhe kredencialet
+administrative nuk duhet të publikohen në GitHub.
 
-- [Dokumentacioni fillestar i testimit](docs/TESTIMI.md)
-- [Verifikimi i Laboratorit 3](docs/VERIFIKIMI_LABORATORIT_3.md)
+Projekti përdor vetëm të dhëna fiktive për qëllime
+mësimore.
 
-## 8. Testimi i automatizuar
+## 9. Testimi i sistemit
 
-Sistemi përmban 23 raste testimi të automatizuara.
+Sistemi përfshin 20 teste të automatizuara.
 
-| Komponenti | Numri i testeve |
+| Kategoria | Numri i testeve |
 |---|---:|
-| Studenti | 3 |
-| RuajtjaLokale | 6 |
-| MenaxhuesiStudenteve | 12 |
-| Integrimi | 2 |
-| Gjithsej | 23 |
+| Unit Testing | 5 |
+| Integration Testing | 8 |
+| Security Testing | 5 |
+| Regression Testing | 2 |
+| TOTAL | 20 |
 
-Testet organizohen sipas modelit AAA:
+Paneli i testimit:
 
-1. Arrange - Përgatitja.
-2. Act - Ekzekutimi.
-3. Assert - Verifikimi.
+[System Testing Dashboard](tests/system.html)
 
-Testimi realizohet nëpërmjet një Test Runner
-të implementuar me JavaScript, pa framework
-të jashtëm testimi.
+Raporti i testimit:
 
-Testet përdorin një çelës të izoluar në localStorage,
-pa ndryshuar të dhënat e aplikacionit.
+[Raporti CSV](docs/database/raporti-testimit-lab05.csv)
 
-## 9. Ekzekutimi i projektit
+## 10. Instalimi dhe ekzekutimi
 
-Klononi repository-n:
+1. Klono repository nga GitHub.
+2. Hap projektin në StackBlitz.
+3. Krijo një projekt në Supabase.
+4. Ekzekuto skriptet SQL sipas rendit të dokumentuar.
+5. Konfiguro URL-në dhe çelësin publik Supabase.
+6. Konfiguro autentikimin dhe autorizimin.
+7. Ekzekuto aplikacionin.
+8. Identifikohu me përdoruesin e autorizuar.
+9. Verifiko funksionalitetet dhe ekzekuto testet.
 
-```bash
-git clone https://github.com/erlandalla/laboratori-1-menaxhimi-studenteve.git
-```
+## 11. Dokumentacioni
 
-Hyni në dosjen e projektit:
+- [Specifikimi i kërkesave](docs/SRS.md)
+- [Dokumentacioni UML](docs/uml/)
+- [Dokumentacioni i databazës](docs/database/)
+- [Skriptet SQL](database/)
+- [Testet e automatizuara](tests/)
+- [Arkitektura e sistemit](docs/database/ARKITEKTURA_SISTEMIT.md)
+- [Udhëzuesi i instalimit](docs/database/INSTALIMI_DHE_PERDORIMI.md)
+- [Matrica e gjurmueshmërisë](docs/database/MATRICA_GJURMUESHMERISE.md)
+- [Verifikimi përfundimtar](docs/VERIFIKIMI_LABORATORIT_5.md)
+- [Historiku i ndryshimeve](CHANGELOG.md)
 
-```bash
-cd laboratori-1-menaxhimi-studenteve
-```
+## 12. Historiku i zhvillimit të Laboratorit 5
 
-Ekzekutoni serverin e zhvillimit:
-
-```bash
-npx --yes vite --host 0.0.0.0 --port 5173
-```
-
-Aplikacioni:
-
-http://localhost:5173/
-
-Sistemi i testimit:
-
-http://localhost:5173/tests/index.html
-
-## 10. Ruajtja dhe migrimi i të dhënave
-
-| Çelësi | Përshkrimi |
+| Commit | Përshkrimi |
 |---|---|
-| studentet | Formati fillestar |
-| studentet_v3 | Formati i arkitekturës OOP |
-| studentet_test_lab03_automatizuar | Të dhënat e testimit |
+| 01 | Analiza e kërkesave të databazës |
+| 02 | Modelimi ERD dhe normalizimi |
+| 03 | Konfigurimi i Supabase |
+| 04 | Implementimi i tabelave PostgreSQL |
+| 05 | Operacionet CRUD, JOIN dhe testimi SQL |
+| 06 | Siguria dhe lidhja me JavaScript |
+| 07 | Përshtatja e klasave OOP |
+| 08 | Integrimi i ndërfaqes |
+| 09 | Testimi i sistemit |
+| 10 | Dokumentimi dhe publikimi |
 
-Migrimi kryhet gjatë inicializimit të aplikacionit,
-kur çelësi studentet_v3 nuk ekziston.
+## 13. Kufizimet e projektit
 
-Të dhënat fillestare nuk fshihen.
+Projekti është zhvilluar për qëllime akademike.
 
-## 11. Kufizimet aktuale
+Përdorimi në një mjedis real institucional kërkon
+kontrolle shtesë të sigurisë, privatësisë, performancës,
+kopjeve rezervë dhe administrimit të përdoruesve.
 
-- Sistemi nuk përmban backend.
-- Nuk përdoret bazë relacionale e të dhënave.
-- Nuk implementohet autentikimi.
-- Nuk implementohen role dhe autorizime.
-- Të dhënat ruhen vetëm në shfletues.
-- Studentët identifikohen sipas emrit dhe pozicionit në listë.
-- Nuk rekomandohet ruajtja e të dhënave reale personale.
+## 14. Informacioni akademik
 
-## 12. Zhvillimet e ardhshme
-
-- Identifikues unik për çdo student.
-- Numri i matrikullimit.
-- Email-i dhe grupi mësimor.
-- Bazë relacionale e të dhënave PostgreSQL.
-- Backend dhe REST API.
-- Autentikimi dhe autorizimi.
-- Raportimi dhe eksportimi i të dhënave.
-- Testimi i API-ve.
-
----
-
-Projekt edukativ në kuadër të lëndës
-Inxhinieri Programesh.
-
-FGJM - Universiteti Politeknik i Tiranës.
+Universiteti Politeknik i Tiranës  
+Fakulteti i Gjeologjisë dhe i Minierave  
+Inxhinieri Programesh  
+MSc. Erland Alla  
+Viti akademik 2026-2027
